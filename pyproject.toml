@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "youtube-answer-maker-ai"
+version = "0.1.0"
+description = "A simple YouTube RAG Question Answering Assistant"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["youtube", "rag", "faiss", "flan-t5", "question-answering", "transcript"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "youtube-transcript-api>=1.0.0",
+    "sentence-transformers",
+    "faiss-cpu",
+    "transformers",
+    "torch",
+    "sentencepiece",
+    "numpy",
+]
+
+[project.urls]
+Homepage = "https://github.com/mahir-iitp/youtube_answer_maker_AI"
+Issues = "https://github.com/mahir-iitp/youtube_answer_maker_AI/issues"
+
+[project.scripts]
+youtube-rag = "youtube_rag.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
